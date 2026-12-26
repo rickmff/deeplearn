@@ -1,122 +1,90 @@
 # Neural Network Simulation with Python
 
-That repository was created to pratice my notes from [my studies](https://heather-carpenter-e0c.notion.site/Deep-Learning-1c22c1671f2880028bd0ec5ae4c7a4fe) based on the video [MIT Introduction to Deep Learning | 6.S191](https://youtu.be/alfdI7S6wCY)
+This repository was created to practice the notes from [my studies](https://heather-carpenter-e0c.notion.site/Deep-Learning-1c22c1671f2880028bd0ec5ae4c7a4fe), based on the video [MIT Introduction to Deep Learning | 6.S191](https://youtu.be/alfdI7S6wCY).
 
 ## Overview
-This project simulates how a **neuron** works in deep learning using Python. It provides a step-by-step implementation of fundamental neural network concepts, from basic mathematical operations to a simple **PyTorch-based Large Language Model (LLM)**.
+This project builds the fundamentals of deep learning step by step with **NumPy**: from a single **neuron** to a small neural network that learns XOR.
 
 | Step | Concept | File Name |
 |------|---------|-----------|
-| 1️⃣  | Neuron (Perceptron) Calculation | 01_neuron.py |
-| 2️⃣  | Activation Functions (Sigmoid, ReLU, Tanh) | 02_activation_functions.py |
-| 3️⃣  | Building a Simple Neural Network (Forward Pass) | 03_neural_network.py |
-| 4️⃣  | Loss Function & Backpropagation | 04_backpropagation.py |
-| 5️⃣  | Training the Neural Network (Gradient Descent) | 05_training.py |
-| 6️⃣  | Making Predictions on New Data | 06_prediction.py |
+| 1️⃣  | Neuron (Perceptron) Calculation | `01_neuron.py` |
+| 2️⃣  | Activation Functions (Sigmoid, ReLU, Tanh) | `02_activation_functions.py` |
+| 3️⃣  | Building a Simple Neural Network (Forward Pass) | `03_neural_network.py` |
+| 4️⃣  | Loss Function & Backpropagation | `04_backpropagation.py` |
+| 5️⃣  | Training the Neural Network (Gradient Descent) | `05_training.py` |
+| 6️⃣  | Making Predictions with the Trained Network | `06_prediction.py` |
 
 ## Requirements
-Ensure you have the required Python libraries installed:
 ```sh
-pip install numpy matplotlib torch torchvision torchaudio transformers datasets fastapi uvicorn
+pip install numpy matplotlib
 ```
 
 ## Files & Descriptions
 
-### 1️⃣ `01_neuron_activation.py` – Simulating a Neuron
-**Concept:** Implements a basic artificial neuron with an activation function.
+### 1️⃣ `01_neuron.py` – Simulating a Neuron
+- Computes a single neuron: `output = step(weights · inputs + bias)`.
+- Uses a **step function** as activation, like the original perceptron.
 
-**What it does:**
-- Defines a simple **neuron equation**: `output = activation_function(weight * input + bias)`.
-- Uses **Sigmoid** and **ReLU** as activation functions.
-- Plots the **activation function curve** using `matplotlib`.
-
-**Usage:**
 ```sh
-python 01_neuron_activation.py
+python 01_neuron.py
 ```
 
 ---
 
-### 2️⃣ `02_perceptron.py` – Building a Simple Perceptron
-**Concept:** Implements a **single-layer perceptron**, the fundamental unit of neural networks.
+### 2️⃣ `02_activation_functions.py` – Activation Functions
+- Defines **Sigmoid**, **ReLU** and **Tanh**.
+- Plots the three curves with `matplotlib`.
 
-**What it does:**
-- Uses **NumPy** to perform matrix operations.
-- Implements a simple perceptron that learns to classify **AND / OR / XOR** logic gates.
-- Trains the perceptron using **gradient descent**.
-
-**Usage:**
 ```sh
-python 02_perceptron.py
+python 02_activation_functions.py
 ```
 
 ---
 
-### 3️⃣ `03_multilayer_perceptron.py` – Implementing an MLP
-**Concept:** Expands on the perceptron to create a **multi-layer perceptron (MLP)**.
+### 3️⃣ `03_neural_network.py` – Forward Pass
+- Defines a network with 2 inputs, 3 hidden neurons and 1 output.
+- Runs one **forward pass** with random weights. There is no training yet.
 
-**What it does:**
-- Defines a **feedforward neural network** with multiple layers.
-- Uses **backpropagation** to update weights.
-- Simulates training on a **simple dataset**.
-
-**Usage:**
 ```sh
-python 03_multilayer_perceptron.py
+python 03_neural_network.py
 ```
 
 ---
 
-### 4️⃣ `04_neural_network_training.py` – Training a Neural Network
-**Concept:** Trains an MLP model on real data.
+### 4️⃣ `04_backpropagation.py` – Loss & Gradient
+- Computes the **mean squared error** for one prediction.
+- Computes the **gradient** of that loss through the sigmoid.
 
-**What it does:**
-- Uses **PyTorch** to create a small neural network.
-- Loads a **sample dataset**.
-- Implements a **training loop** to optimize model performance.
-- Saves the trained model.
-
-**Usage:**
 ```sh
-python 04_neural_network_training.py
+python 04_backpropagation.py
 ```
 
 ---
 
-### 5️⃣ `05_visualize_training.py` – Visualizing Training Progress
-**Concept:** Helps users understand how training progresses over time.
+### 5️⃣ `05_training.py` – Training on XOR
+- Trains the same 2 → 3 → 1 architecture with **backpropagation** and **gradient descent**.
+- XOR is not linearly separable, so the hidden layer is required.
+- Saves the trained weights to `weights.npz`.
 
-**What it does:**
-- Plots the **loss function** over multiple epochs.
-- Visualizes **how weights change** during training.
-- Uses `matplotlib` for real-time visualization.
-
-**Usage:**
 ```sh
-python 05_visualize_training.py
+python 05_training.py
 ```
 
 ---
 
-### 6️⃣ `06_neural_network_inference.py` – Using a Trained Model
-**Concept:** Demonstrates how to use a trained neural network.
+### 6️⃣ `06_prediction.py` – Using the Trained Network
+- Loads `weights.npz`, so run `05_training.py` first.
+- Prints the prediction for each XOR input.
 
-**What it does:**
-- Loads a **pre-trained neural network**.
-- Uses the model to make **predictions** on new input data.
-- Prints and visualizes the output.
-
-**Usage:**
 ```sh
-python 06_neural_network_inference.py
+python 06_prediction.py
 ```
 
 ---
 
 ## Next Steps (wip...)
-Once you understand these fundamental concepts, you can move to:
 
-- [ ]- `07_simple_llm.py` – Creating a **transformer-based LLM**.
-- [ ]- `08_train_llm.py` – Training an LLM with real text data.
-- [ ]- `09_use_llm.py` – Using the LLM for text generation.
-- [ ]- `10_deploy_llm.py` – Deploying the model as a **FastAPI API**.
+- [ ] `07_simple_llm.py` – Creating a **transformer-based LLM**.
+- [ ] `08_train_llm.py` – Training an LLM with real text data.
+- [ ] `09_use_llm.py` – Using the LLM for text generation.
+- [ ] `10_deploy_llm.py` – Deploying the model as a **FastAPI API**.
