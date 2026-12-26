@@ -3,7 +3,7 @@
 This repository was created to practice the notes from [my studies](https://heather-carpenter-e0c.notion.site/Deep-Learning-1c22c1671f2880028bd0ec5ae4c7a4fe), based on the video [MIT Introduction to Deep Learning | 6.S191](https://youtu.be/alfdI7S6wCY).
 
 ## Overview
-This project builds the fundamentals of deep learning step by step with **NumPy**: from a single **neuron** to a small neural network that learns XOR.
+This project builds the fundamentals of deep learning step by step: from a single **neuron** and a small network that learns XOR, in **NumPy**, to a mini **transformer** in **PyTorch**.
 
 | Step | Concept | File Name |
 |------|---------|-----------|
@@ -13,10 +13,11 @@ This project builds the fundamentals of deep learning step by step with **NumPy*
 | 4️⃣  | Loss Function & Backpropagation | `04_backpropagation.py` |
 | 5️⃣  | Training the Neural Network (Gradient Descent) | `05_training.py` |
 | 6️⃣  | Making Predictions with the Trained Network | `06_prediction.py` |
+| 7️⃣  | Building a Transformer-based LLM | `07_simple_llm.py` |
 
 ## Requirements
 ```sh
-pip install numpy matplotlib
+pip install numpy matplotlib torch
 ```
 
 ## Files & Descriptions
@@ -82,9 +83,20 @@ python 06_prediction.py
 
 ---
 
+### 7️⃣ `07_simple_llm.py` – A Mini Transformer
+- Builds a small GPT-style model: embeddings, **causal self-attention**, MLP and residual connections.
+- Writes the attention formula by hand: `softmax(Q · Kᵀ / √head_size) · V`.
+- Uses a **character-level tokenizer**.
+- The model is not trained yet. Its loss is close to a random guess, `ln(vocab_size)`.
+
+```sh
+python 07_simple_llm.py
+```
+
+---
+
 ## Next Steps (wip...)
 
-- [ ] `07_simple_llm.py` – Creating a **transformer-based LLM**.
 - [ ] `08_train_llm.py` – Training an LLM with real text data.
 - [ ] `09_use_llm.py` – Using the LLM for text generation.
 - [ ] `10_deploy_llm.py` – Deploying the model as a **FastAPI API**.
