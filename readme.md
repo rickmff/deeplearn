@@ -3,7 +3,7 @@
 This repository was created to practice the notes from [my studies](https://heather-carpenter-e0c.notion.site/Deep-Learning-1c22c1671f2880028bd0ec5ae4c7a4fe), based on the video [MIT Introduction to Deep Learning | 6.S191](https://youtu.be/alfdI7S6wCY).
 
 ## Overview
-This project builds the fundamentals of deep learning step by step: from a single **neuron** and a small network that learns XOR, in **NumPy**, to a mini **transformer** in **PyTorch** that writes text.
+This project builds the fundamentals of deep learning step by step: from a single **neuron** and a small network that learns XOR, in **NumPy**, to a mini **transformer** in **PyTorch** that writes text and runs as an API.
 
 | Step | Concept | File Name |
 |------|---------|-----------|
@@ -16,10 +16,11 @@ This project builds the fundamentals of deep learning step by step: from a singl
 | 7️⃣  | Building a Transformer-based LLM | `07_simple_llm.py` |
 | 8️⃣  | Training the LLM on a Real Book | `08_train_llm.py` |
 | 9️⃣  | Generating Text | `09_use_llm.py` |
+| 🔟  | Serving the Model as an API | `10_deploy_llm.py` |
 
 ## Requirements
 ```sh
-pip install numpy matplotlib torch
+pip install numpy matplotlib torch fastapi uvicorn
 ```
 
 ## Files & Descriptions
@@ -128,9 +129,18 @@ python 09_use_llm.py "Capitu" --tokens 300 --temperature 0.8 --top-k 40
 
 ---
 
-## Next Steps (wip...)
+### 🔟 `10_deploy_llm.py` – Serving the Model as an API
+- Serves the model with **FastAPI**, only on your own computer.
+- Validates each request and limits the text length.
+- Interactive documentation: http://127.0.0.1:8000/docs
 
-- [ ] `10_deploy_llm.py` – Deploying the model as a **FastAPI API**.
+```sh
+python 10_deploy_llm.py
+```
+
+```sh
+curl http://127.0.0.1:8000/generate -H "Content-Type: application/json" -d '{"prompt": "Capitu"}'
+```
 
 ---
 
