@@ -3,7 +3,7 @@
 This repository was created to practice the notes from [my studies](https://heather-carpenter-e0c.notion.site/Deep-Learning-1c22c1671f2880028bd0ec5ae4c7a4fe), based on the video [MIT Introduction to Deep Learning | 6.S191](https://youtu.be/alfdI7S6wCY).
 
 ## Overview
-This project builds the fundamentals of deep learning step by step: from a single **neuron** and a small network that learns XOR, in **NumPy**, to a mini **transformer** in **PyTorch**.
+This project builds the fundamentals of deep learning step by step: from a single **neuron** and a small network that learns XOR, in **NumPy**, to a mini **transformer** in **PyTorch** trained on a real book.
 
 | Step | Concept | File Name |
 |------|---------|-----------|
@@ -14,6 +14,7 @@ This project builds the fundamentals of deep learning step by step: from a singl
 | 5️⃣  | Training the Neural Network (Gradient Descent) | `05_training.py` |
 | 6️⃣  | Making Predictions with the Trained Network | `06_prediction.py` |
 | 7️⃣  | Building a Transformer-based LLM | `07_simple_llm.py` |
+| 8️⃣  | Training the LLM on a Real Book | `08_train_llm.py` |
 
 ## Requirements
 ```sh
@@ -95,8 +96,32 @@ python 07_simple_llm.py
 
 ---
 
+### 8️⃣ `08_train_llm.py` – Training on *Dom Casmurro*
+- Trains the transformer from step 7, with 835 thousand parameters, on the novel by Machado de Assis.
+- Keeps the last 10% of the book for **validation**. The model never trains on it.
+- Uses AdamW, learning rate warmup with cosine decay, and gradient clipping.
+- Saves the version with the lowest validation loss to `llm.pt`.
+- Uses the GPU (CUDA or Apple Silicon) when there is one. On a 2-core CPU, it takes about 9 minutes.
+
+```sh
+python 08_train_llm.py
+```
+
+| | Validation loss |
+|---|---|
+| Random guess | 4.595 |
+| Trained model | 1.444 |
+
+With 4000 steps, the training loss kept falling, but the validation loss went up from 1.46 to 1.67. The model was memorizing the book (**overfitting**), so the script stops at 2000 steps.
+
+---
+
 ## Next Steps (wip...)
 
-- [ ] `08_train_llm.py` – Training an LLM with real text data.
 - [ ] `09_use_llm.py` – Using the LLM for text generation.
 - [ ] `10_deploy_llm.py` – Deploying the model as a **FastAPI API**.
+
+---
+
+## Data
+`data/dom_casmurro.txt` is *Dom Casmurro* (1899), by Machado de Assis. The book is in the **public domain**. The text comes from the [NLTK Machado corpus](https://github.com/nltk/nltk_data). The header was removed and the line breaks were cleaned.
