@@ -3,7 +3,7 @@
 This repository was created to practice the notes from [my studies](https://heather-carpenter-e0c.notion.site/Deep-Learning-1c22c1671f2880028bd0ec5ae4c7a4fe), based on the video [MIT Introduction to Deep Learning | 6.S191](https://youtu.be/alfdI7S6wCY).
 
 ## Overview
-This project builds the fundamentals of deep learning step by step: from a single **neuron** and a small network that learns XOR, in **NumPy**, to a mini **transformer** in **PyTorch** trained on a real book.
+This project builds the fundamentals of deep learning step by step: from a single **neuron** and a small network that learns XOR, in **NumPy**, to a mini **transformer** in **PyTorch** that writes text.
 
 | Step | Concept | File Name |
 |------|---------|-----------|
@@ -15,6 +15,7 @@ This project builds the fundamentals of deep learning step by step: from a singl
 | 6️⃣  | Making Predictions with the Trained Network | `06_prediction.py` |
 | 7️⃣  | Building a Transformer-based LLM | `07_simple_llm.py` |
 | 8️⃣  | Training the LLM on a Real Book | `08_train_llm.py` |
+| 9️⃣  | Generating Text | `09_use_llm.py` |
 
 ## Requirements
 ```sh
@@ -116,9 +117,19 @@ With 4000 steps, the training loss kept falling, but the validation loss went up
 
 ---
 
+### 9️⃣ `09_use_llm.py` – Generating Text
+- Loads `llm.pt`, so run `08_train_llm.py` first.
+- Writes one character at a time, with **temperature** and **top-k** sampling.
+- The model learns the look of Portuguese: words, accents and dialogue. It is too small to write text that makes sense.
+
+```sh
+python 09_use_llm.py "Capitu" --tokens 300 --temperature 0.8 --top-k 40
+```
+
+---
+
 ## Next Steps (wip...)
 
-- [ ] `09_use_llm.py` – Using the LLM for text generation.
 - [ ] `10_deploy_llm.py` – Deploying the model as a **FastAPI API**.
 
 ---
